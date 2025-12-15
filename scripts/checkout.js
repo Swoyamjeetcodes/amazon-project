@@ -1,8 +1,13 @@
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
 import { updateCartQuantity } from "./checkout/checkoutHeader.js";
+import { loadProducts } from "../data/products.js";
 // import '../data/cart-class.js';
+// import '../data/backend-practice.js';
 
-renderOrderSummary();
-updateCartQuantity();
-renderPaymentSummary();
+loadProducts(() => {
+  renderOrderSummary();
+  updateCartQuantity();
+  renderPaymentSummary();
+});
+

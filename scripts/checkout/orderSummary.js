@@ -1,4 +1,4 @@
-import { calculateCartQuantity, cart, removeFromCart, updateDeliveryOption, updateQuantity } from "../../data/cart.js";
+import {  cart } from "../../data/cart-class.js";
 import { products, getProduct } from "../../data/products.js";
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js'
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
@@ -11,7 +11,7 @@ import { updateCartQuantity } from "./checkoutHeader.js";
 export function renderOrderSummary() {
   let cartSummaryHTML = '';
 
-  cart.forEach((cartItem) => {
+  cart.cartItems.forEach((cartItem) => {
     const productId = cartItem.productId;
     const matchingProduct = getProduct(productId);
     const deliveryOptionId = cartItem.deliveryOptionId;
@@ -110,7 +110,7 @@ document.querySelectorAll('.js-delete-link')
   .forEach((link) => {
     link.addEventListener('click', () => {
       const productId = link.dataset.productId;
-      removeFromCart(productId);
+      cart.removeFromCart(productId);
       const container = document.querySelector(`.js-cart-item-container-${productId}`);
       container.remove();
       renderPaymentSummary();
@@ -124,7 +124,7 @@ document.querySelectorAll('.js-delivery-option')
   .forEach((element) => {
     element.addEventListener('click', ()=> {
       const {productId, deliveryOptionId} = element.dataset;
-      updateDeliveryOption(productId, deliveryOptionId);
+      cart.updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
       renderPaymentSummary();
       updateCartQuantity();
@@ -153,7 +153,7 @@ document.querySelectorAll('.js-save-quantity-link')
       container.classList.remove('is-editing-quantity');
       const input = document.querySelector(`.js-input-${productId}`);
       const inputValue = Number(input.value);  
-      updateQuantity(productId, inputValue);
+      cart.updateQuantity(productId, inputValue);
       renderOrderSummary();
       renderPaymentSummary();
       updateCartQuantity();

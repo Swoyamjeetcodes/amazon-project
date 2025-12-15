@@ -1,10 +1,10 @@
-import { cart, addToCart, calculateCartQuantity } from "../data/cart.js";
-import { products } from "../data/products.js";
+import { cart } from "../data/cart-class.js";
+import { products, loadProducts } from "../data/products.js";
 import {formatCurrency} from './utils/money.js'
 
+loadProducts(renderShopping);
 
 let timeoutId;
-renderShopping();
 
 function renderShopping() {
 
@@ -67,7 +67,7 @@ function renderShopping() {
 
   document.querySelector('.products-grid').innerHTML = productHTML;
 
-  const cartQuantity = calculateCartQuantity();
+  const cartQuantity = cart.calculateCartQuantity();
 
   //update cart
   const cartQuantityElement = document.querySelector('.js-cart-quantity');
@@ -80,9 +80,12 @@ function renderShopping() {
   .forEach((button) => {
     button.addEventListener('click', () => {
       const productId = button.dataset.productId;
-      console.log('hi');
-      
-      addToCart(productId);
+      const quantitySelector = document.querySelector(
+        `.js-quantity-selector-${productId}`
+      );
+      const quantity = Number(quantitySelector.value);
+
+      cart.addToCart(productId, quantity);
       
       renderShopping();
       
