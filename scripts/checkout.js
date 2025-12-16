@@ -5,43 +5,63 @@ import { loadProducts, loadProductsFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 // import '../data/cart-class.js';
 // import '../data/backend-practice.js';
+
+async function loadPage() {
+  await loadProductsFetch();
+
+  await new Promise((resolve) => {
+    loadCart(() => {
+      resolve();
+    });
+  });
+  
+  renderOrderSummary();
+  updateCartQuantity();
+  renderPaymentSummary();
+}
+loadPage();
+
+/*
 Promise.all([
   loadProductsFetch(),
   new Promise((resolve) => {
     loadCart(() => {
       resolve();
     });
-  }) 
+  }); 
 
 ]).then(() => {
   renderOrderSummary();
   updateCartQuantity();
   renderPaymentSummary();
 });
-// new Promise((resolve) => {
-//   loadProducts(() => {
-//     resolve('alu');
-//   });
+*/
 
-// }).then((h) => {
-//   console.log(h);
+/*
+new Promise((resolve) => {
+  loadProducts(() => {
+    resolve('alu');
+  });
+
+}).then((h) => {
+  console.log(h);
   
-//   return new Promise((resolve) => {
-//     loadCart(() => {
-//       resolve(h);
-//     });
-//   }); 
+  return new Promise((resolve) => {
+    loadCart(() => {
+      resolve(h);
+    });
+  }); 
 
-// }).then((h) => {
-//   console.log(h);
+}).then((h) => {
+  console.log(h);
   
-//   renderOrderSummary();
-//   updateCartQuantity();
-//   renderPaymentSummary();
-// });
+  renderOrderSummary();
+  updateCartQuantity();
+  renderPaymentSummary();
+});
+*/
 
-
-
+/*
 // loadProducts(() => {
 //   loadCart(() => {
 //     renderOrderSummary();
@@ -49,4 +69,4 @@ Promise.all([
 //     renderPaymentSummary();
 //   });
 // });
-
+*/
